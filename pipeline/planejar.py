@@ -142,6 +142,7 @@ def main():
     # ----- tabela -----
     dias = max(p['dia'] for p in pedidos)
     pps = cfg['voz']['palavras_por_segundo']
+    TABELA.parent.mkdir(parents=True, exist_ok=True)
     with open(TABELA, 'w', encoding='utf8') as f:
         f.write('# Agenda do Gemini (gerada por `pipeline/planejar.py`)\n\n')
         f.write(f"{len(pedidos)} pedidos em {dias} dias; até {limite} palavras (~{limite / pps / 60:.0f} min) por pedido. "
