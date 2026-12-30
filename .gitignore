@@ -20,6 +20,8 @@ dublagem/**/falas-audio/
 dublagem/**/*.json
 dublagem/**/*.log
 dublagem/**/*.jsonl
+# tom das falas (pipeline/tom.py): medidas e áudio ajustado
+dublagem/tom/
 __pycache__/
 .venv-asr/
 dublagem/*.txt

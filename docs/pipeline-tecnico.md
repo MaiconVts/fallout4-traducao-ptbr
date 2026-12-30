@@ -25,6 +25,9 @@ python pipeline/dublar_fila.py --executar   # chama a API e gasta cota
 python pipeline/cortar.py                   # um arquivo por fala
 python pipeline/triar.py --ouvir            # segunda transcrição das falas suspeitas
 python pipeline/triar.py                    # decide
+python pipeline/tom.py medir                # tom de cada fala, dublada e original
+python pipeline/tom.py planejar             # quanto cada fala de mulher e de criança sobe
+python pipeline/tom.py aplicar              # gera os wav ajustados em dublagem/tom/, sem tocar no corte
 python pipeline/fuz.py empacotar            # monta os .fuz em dublagem/fuz/Data
 python pipeline/fuz.py conferir             # reabre os .fuz e confere lip, áudio e duração
 python pipeline/empacotar.py                # monta pacote/Data e a lista do instalador
@@ -44,6 +47,7 @@ A fila e o corte retomam de onde pararam: rodar de novo não repete pedido já g
 | `pipeline/cortar.py`, `audio.py`, `conferir_curtos.py` | cortam a gravação em um arquivo por fala e listam os cortes curtos |
 | `pipeline/triar.py`, `sanidade.py`, `conferir_duas.py` | decidem sobre falas divergentes ou anômalas e conferem emendas |
 | `pipeline/regravar.py` | regrava as falas reprovadas |
+| `pipeline/tom.py` | mede o tom das falas e sobe o das vozes de mulher e de criança que saíram graves (`conferir`, `desfazer`) |
 | `pipeline/grupo_dlc.py`, `nisha.py` | falas de expansão fora da agenda, inclusive as seis da Nisha |
 | `pipeline/fuz.py` | monta e confere os `.fuz`, inclusive os de robô e as cópias |
 | `pipeline/pendentes.py`, `nomes.py` | o que falta; os nomes do Codsworth |

@@ -31,6 +31,26 @@ estranho). O que precisava ser refeito foi regravado uma vez; o que não passou 
 
 A conferência é automática. As falas não foram ouvidas uma a uma nem testadas dentro do jogo.
 
+## Tom das vozes de mulher e de criança
+
+Parte das vozes sintéticas saiu muito mais grave que a original: várias mulheres e crianças soavam como homem adulto.
+Todas as falas foram medidas (frequência fundamental) contra a fala em inglês correspondente, e as das vozes de mulher
+e de criança que ficaram graves tiveram o tom subido por processamento, sem gravar de novo. O método é o PSOLA do
+Praat, que preserva a duração e, portanto, a sincronia de boca; nas gravações que precisaram subir muito, o timbre
+(formantes) também sobe até 10%.
+
+| | Antes | Depois |
+|---|---|---|
+| Falas de mulher e de criança com tom de homem adulto (abaixo de 145 Hz, original acima de 170) | 3.799 | 1.117 |
+
+Foram ajustadas 7.630 falas de 89 vozes, de 48.274 comparadas. O que resta é sobretudo variação natural de fala para
+fala. Em amostras de 60 falas por faixa de ajuste, o reconhecimento de fala acertou antes e depois a mesma proporção
+de palavras (diferença de até 0,5 ponto). O resultado não foi conferido de ouvido fala por fala, e as vozes que
+subiram muito podem soar menos naturais. As vozes de homem adulto não foram alteradas.
+
+O corte original não é modificado: `python pipeline/tom.py desfazer`, seguido de `pipeline/fuz.py empacotar --refazer`,
+volta a ele.
+
 ## Robôs do Automatron
 
 As falas com voz de robô (`processed`) não foram geradas de novo: partem da fala já dublada na voz humana

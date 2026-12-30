@@ -45,8 +45,9 @@ ligada a cada áudio junto com quem fala, a emoção marcada e a nota de direç�
 
 **Dublagem.** As vozes são sintéticas, do Gemini TTS, e nenhuma foi clonada dos atores originais. Cada tipo de voz
 tem uma ficha, e as suas falas vão juntas para o mesmo modelo. A gravação é cortada em falas por reconhecimento de
-fala, conferida contra o texto e contra a duração do original, e empacotada no formato de áudio do jogo. O método é
-o mesmo das dublagens do Fallout 1, 2 e 3. Detalhes e limites em [docs/dublagem.md](docs/dublagem.md) e no
+fala, conferida contra o texto e contra a duração do original, e empacotada no formato de áudio do jogo. As vozes de
+mulher e de criança que saíram graves demais têm o tom ajustado antes do empacotamento. O método é o mesmo das
+dublagens do Fallout 1, 2 e 3. Detalhes e limites em [docs/dublagem.md](docs/dublagem.md) e no
 [mapa das vozes](biblia/vozes.md).
 
 **Ferramentas.** Os arquivos do jogo (`.ba2`, `.esm`, tabelas de texto, `.fuz`) são lidos e escritos por scripts

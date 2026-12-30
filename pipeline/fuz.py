@@ -188,9 +188,10 @@ def codificar(wav, exe):
     return xwm
 
 
-def prontas(dub, vozes=(), so=None, com_revisar=False, sanidade=True):
+def prontas(dub, vozes=(), so=None, com_revisar=False, sanidade=True, ajustar=True):
     """(falas prontas, contagem). Cada fala: {som, voz, wav}. Se a fala está em dois cortes, vale o mais novo.
-    sanidade=False ignora as aparadas, regravadas e anômalas (só para a contagem "antes" de sanidade.py)."""
+    sanidade=False ignora as aparadas, regravadas e anômalas (só para a contagem "antes" de sanidade.py).
+    ajustar=False ignora o ajuste de tom de tom.py (é a fala como saiu do corte)."""
     falas = {}
     for arq in sorted(dub.glob('*/corte-*.json'), key=lambda p: p.stat().st_mtime):
         if vozes and arq.parent.name not in vozes:
@@ -239,6 +240,13 @@ def prontas(dub, vozes=(), so=None, com_revisar=False, sanidade=True):
             n['sem wav'] += 1
         else:
             out.append({'som': r['som'].lower(), 'voz': r['voz'], 'wav': wav})
+    arq = dub / 'tom' / 'aplicado.json'
+    if ajustar and arq.exists():  # pipeline/tom.py: o wav com o tom ajustado vale no lugar do corte, se for dele
+        feitos = comum.ler_json(arq)
+        for f in out:
+            x = feitos.get(f['som'])
+            if x and x['base'] == f['wav'].stat().st_mtime_ns:
+                f['wav'] = dub / x['wav']
     return out, n
 
 

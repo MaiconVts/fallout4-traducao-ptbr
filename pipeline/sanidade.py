@@ -256,7 +256,7 @@ def conferir(dub):
     originais, cache = Originais(), {}
     violou = {}
     for nome, com in (('antes', False), ('depois', True)):
-        falas, fora = fuz.prontas(dub, sanidade=com)
+        falas, fora = fuz.prontas(dub, sanidade=com, ajustar=False)
         longas, curtas = set(), set()
         for f in falas:
             if f['som'] not in textos:  # fora da agenda (nisha.py)

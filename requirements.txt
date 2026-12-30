@@ -2,6 +2,10 @@
 # Corte por ASR e conferência (pipeline/cortar.py):
 numpy>=1.24
 faster-whisper>=1.0    # modelo "medium" (~1,5 GB na 1ª vez); CPU int8
+# Ajuste de tom das falas (pipeline/tom.py):
+scipy>=1.11
+librosa>=0.10         # segunda opinião da F0 (pyin)
+praat-parselmouth>=0.4  # sobe o tom sem mudar a duração (GPL-3, usado só em tempo de geração)
 # Fora do pip: ffmpeg no PATH. Para o .fuz: xWMAEncode e o gerador de .lip (ver docs/pipeline-tecnico.md).
 
 # Corte na GPU AMD (cortar.py --gpu): venv à parte em .venv-asr (Python 3.12), com o PyTorch ROCm do ComfyUI
