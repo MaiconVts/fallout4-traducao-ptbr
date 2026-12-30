@@ -1,0 +1,35 @@
+# Arquivos do jogo (direitos da Bethesda): nunca vão para o repositório
+extraido/
+backup/
+*.esm
+*.esp
+*.bsa
+*.ba2
+*.bik
+*.ogg
+*.xwm
+*.fuz
+*.lip
+*.mp3
+*.mp4
+traducao/trabalho/
+traducao/saida/
+dublagem/**/*.wav
+dublagem/**/*.asr.json
+dublagem/**/falas-audio/
+*.key
+# Roteiros e estado de dublagem: contêm o texto do jogo
+dublagem/**/*.json
+dublagem/**/*.log
+dublagem/**/*.jsonl
+__pycache__/
+.venv-asr/
+dublagem/*.txt
+# ferramentas de terceiros baixadas (não versionar)
+ferramentas-locais/
+# Trava e PID de execução
+dublagem/*.pid
+dublagem/*.lock
+# pacote gerado por pipeline/empacotar.py (áudio do jogo; grande demais para o git)
+/pacote/Data/
+/pacote/arquivos.tsv

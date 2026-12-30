@@ -1,0 +1,2 @@
+pacote/*.sh text eol=lf
+pacote/*.bat text eol=crlf

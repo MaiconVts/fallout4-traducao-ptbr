@@ -1,0 +1,10 @@
+# Núcleo (leitores do jogo, mapeamento, dossiês, roteiros, fila): só biblioteca padrão do Python 3.11+. Nada a instalar.
+# Corte por ASR e conferência (pipeline/cortar.py):
+numpy>=1.24
+faster-whisper>=1.0    # modelo "medium" (~1,5 GB na 1ª vez); CPU int8
+# Fora do pip: ffmpeg no PATH. Para o .fuz: xWMAEncode e o gerador de .lip (ver docs/fuz.md).
+
+# Corte na GPU AMD (cortar.py --gpu): venv à parte em .venv-asr (Python 3.12), com o PyTorch ROCm do ComfyUI
+# reaproveitado por um arquivo .pth em Lib/site-packages (caminho do site-packages do venv do ComfyUI; nada é instalado nele):
+#   pip install "numpy==2.4.6" tiktoken numba more-itertools tqdm
+#   pip install --no-deps openai-whisper==20250625    # sem --no-deps o pip pode trocar o torch

@@ -1,0 +1,44 @@
+Fallout 4 - dublagem em portugues do Brasil (PT-BR)
+====================================================
+
+Projeto de fa, sem fins lucrativos e sem vinculo com a Bethesda Softworks.
+E preciso ter o Fallout 4 original para PC (Steam ou GOG).
+As vozes sao sinteticas. So a voz muda: legendas e menus continuam os do jogo.
+
+ANTES
+  O audio (pasta Data) e a lista arquivos.tsv sao montados nesta pasta por:
+    python pipeline/empacotar.py
+  Rode o instalador de uma pasta FORA da pasta do jogo.
+  Feche o jogo. Tenha espaco livre: o audio e copiado para o jogo.
+
+INSTALAR
+  Windows: dois cliques em INSTALAR.bat
+  Linux:   bash instalar.sh
+
+  O instalador procura o jogo sozinho (Steam, bibliotecas extras e GOG).
+  Se nao achar, pede o caminho. Tambem aceita:
+    INSTALAR.bat -Jogo "D:\Jogos\Fallout 4"
+    bash instalar.sh --jogo "/caminho/do/Fallout 4"
+
+  Se o Windows avisar que o arquivo veio da internet: "Mais informacoes" e
+  "Executar assim mesmo".
+
+O QUE MUDA
+  - arquivos de fala em Data\Sound\Voice
+  - duas linhas na secao [Archive] do Fallout4Custom.ini
+    (em Documentos\My Games\Fallout4), para o jogo ler os arquivos soltos
+  - uma pasta backup-dublagem-ptbr no jogo, com o que ja existia antes
+
+  Instalar de novo por cima e seguro (serve para atualizar).
+
+DESINSTALAR
+  Windows: dois cliques em DESINSTALAR.bat
+  Linux:   bash desinstalar.sh
+
+  Volta ao estado de antes. Se outro mod tiver alterado algum arquivo depois,
+  ele e mantido e o instalador avisa.
+
+LIMITES
+  - a sincronia labial e a do audio em ingles
+  - parte das falas continua em ingles
+  - nao foi conferido jogando

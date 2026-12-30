@@ -1,0 +1,70 @@
+{
+ "nome": "fallout4-traducao-ptbr",
+ "tipo": "dublagem",
+ "idioma_origem": "en",
+ "idioma_destino": "pt-BR",
+ "_texto": "O Fallout 4 já tem texto oficial em PT-BR (strings _ptbr). A dublagem fala o texto oficial, para áudio e legenda baterem.",
+ "caminhos": {
+  "mapa": "extraido/mapa",
+  "personagens": "extraido/personagens",
+  "dublagem": "dublagem"
+ },
+ "modelos": {
+  "voz_principal": "gemini-3.8-flash-tts",
+  "cotas": [
+   {
+    "modelo": "gemini-3.8-flash-tts",
+    "pedidos_dia": 30,
+    "uso": "vozes de maior impacto: jogador, elenco principal, personagens da história"
+   },
+   {
+    "modelo": "gemini-3.8-flash-lite-tts",
+    "pedidos_dia": 30,
+    "uso": "vozes frequentes que sobram (genéricas muito ouvidas, únicos com bastante fala); 26 min num pedido sem perda no FO1"
+   },
+   {
+    "modelo": "gemini-3.1-flash-tts-preview",
+    "pedidos_dia": 30,
+    "max_falas": 15,
+    "testar_antes": true,
+    "uso": "vozes de menor impacto; no FO1 recusou (SAFETY) pedidos com mais de ~17 falas: pedidos curtos. Só depois de teste aprovado"
+   }
+  ],
+  "reserva": [
+   {
+    "modelo": "(4º modelo, ilimitado)",
+    "uso": "não usar: robótico"
+   }
+  ],
+  "_regra": "uma voz, um modelo, por inteiro: todos os blocos de uma voz no mesmo modelo",
+  "nivel3_ate_palavras": 1000,
+  "_nivel3": "vai para o 3º modelo a voz fora do elenco/história com menos de nivel3_ate_palavras palavras",
+  "duplas": false,
+  "_duplas": "false desde 14/12: pedidos de dois falantes davam 503 no 3.8-lite (uma voz só funciona)"
+ },
+ "voz": {
+  "intervalo_s": 60,
+  "palavras_por_segundo": 2.16,
+  "minutos_por_pedido": 29,
+  "palavras_por_pedido": 3750,
+  "alvo_lufs": -14.0,
+  "saida_sr": 44100,
+  "_calibracao": "2,16 palavras/s = média real de 34 vozes do FO3 no 3.8-flash; 3.750 palavras ≈ 29 min. O FO3 fez até 52 min num pedido (Presidente), com 1 fala perdida."
+ },
+ "asr": {
+  "modelo": "medium",
+  "idioma": "pt",
+  "dispositivo": "cpu",
+  "compute": "int8",
+  "gpu": {
+   "_nota": "vale com cortar.py --gpu: openai-whisper no PyTorch ROCm (RX 9070 XT), com o Python de .venv-asr",
+   "motor": "openai-whisper",
+   "modelo": "large-v3-turbo",
+   "dispositivo": "cuda",
+   "indice": 1,
+   "soltar_min": 20
+  }
+ },
+ "efeito_robo": "leve",
+ "_efeito_robo": "robô processed do Automatron: leve, metalico ou nenhum (pipeline/fuz.py)"
+}
