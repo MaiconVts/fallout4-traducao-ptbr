@@ -1,4 +1,4 @@
-"""Leitor de ESM do Fallout 3 (formato TES4, cabeçalho de 24 bytes), só biblioteca padrão. Somente leitura.
+"""Leitor de ESM do Fallout 4 (formato TES4, cabeçalho de 24 bytes), só biblioteca padrão. Somente leitura.
 
 Uso: python pipeline/esm.py <arquivo.esm>      (mestres e contagem de registros por tipo)
 

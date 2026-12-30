@@ -2,7 +2,7 @@
 # Corte por ASR e conferência (pipeline/cortar.py):
 numpy>=1.24
 faster-whisper>=1.0    # modelo "medium" (~1,5 GB na 1ª vez); CPU int8
-# Fora do pip: ffmpeg no PATH. Para o .fuz: xWMAEncode e o gerador de .lip (ver docs/fuz.md).
+# Fora do pip: ffmpeg no PATH. Para o .fuz: xWMAEncode e o gerador de .lip (ver docs/pipeline-tecnico.md).
 
 # Corte na GPU AMD (cortar.py --gpu): venv à parte em .venv-asr (Python 3.12), com o PyTorch ROCm do ComfyUI
 # reaproveitado por um arquivo .pth em Lib/site-packages (caminho do site-packages do venv do ComfyUI; nada é instalado nele):

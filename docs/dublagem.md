@@ -16,7 +16,7 @@ O roteiro é o texto oficial em português do Brasil que vem no jogo, ligado a c
 
 As vozes são sintéticas, do Gemini TTS (`gemini-3.8-flash-tts` para as de maior peso e
 `gemini-3.8-flash-lite-tts` para as demais). Nenhuma voz foi clonada dos atores originais. Cada tipo de voz tem uma
-ficha (nome, sexo, idade, tom, timbre, ritmo) e usa um único modelo em todas as suas falas. O modelo oferece 30
+ficha (nome, sexo, idade, tom, timbre, ritmo; ver o [mapa das vozes](../biblia/vozes.md)) e usa um único modelo em todas as suas falas. O modelo oferece 30
 vozes prontas para 621 tipos de voz, então várias personagens dividem a mesma voz base, diferenciadas pela ficha.
 
 A gravação foi feita em 895 pedidos, cada um com um bloco de falas de uma voz. Um pedido que não cabia inteiro foi
@@ -58,41 +58,8 @@ dublagem segue a legenda.
 ## Sincronia labial
 
 Cada fala usa o arquivo de lip da fala original: a boca acompanha o inglês. Gerar o lip em português exige um
-arquivo que acompanha o Creation Kit (`FonixData.cdf`) e ainda não foi feito (ver [fuz.md](fuz.md)).
+arquivo que acompanha o Creation Kit (`FonixData.cdf`) e ainda não foi feito (ver [pipeline-tecnico.md](pipeline-tecnico.md)).
 
-## Ferramentas
+## Como refazer
 
-| Script | Função |
-|---|---|
-| `pipeline/ba2.py`, `esm.py`, `strings.py` | leem os pacotes, plugins e textos do jogo |
-| `pipeline/mapear.py` | liga cada áudio à voz, ao texto e à direção |
-| `pipeline/personagens.py`, `fichas.py` | dossiê e ficha de cada voz |
-| `pipeline/falas.py`, `planejar.py` | roteiro em blocos e agenda de pedidos |
-| `pipeline/dublar_fila.py`, `gerar_voz.py` | enviam os pedidos; só chamam a API com `--executar` |
-| `pipeline/cortar.py`, `conferir_curtos.py` | cortam a gravação em um arquivo por fala e listam os cortes curtos |
-| `pipeline/triar.py`, `sanidade.py`, `conferir_duas.py` | decidem sobre falas divergentes ou anômalas e conferem emendas |
-| `pipeline/regravar.py` | regrava as falas reprovadas |
-| `pipeline/grupo_dlc.py` | levanta as falas de expansão fora da agenda |
-| `pipeline/fuz.py` | monta e confere os `.fuz`, inclusive os de robô e as cópias |
-| `pipeline/pendentes.py`, `nomes.py` | o que falta; os nomes do Codsworth |
-| `pipeline/empacotar.py` | monta `pacote/Data` e a lista que o instalador confere |
-| `pipeline/instalar.py` | instala a partir do repositório (uso no desenvolvimento) |
-
-Para refazer etapas é preciso ter o jogo (pasta em `FALLOUT4_DIR`, ou a instalação padrão da Steam), as
-dependências de `requirements.txt`, o `ffmpeg` e o `xWMAEncode.exe` do DirectX SDK em `ferramentas-locais/`. A
-chave da API vem de `GEMINI_API_KEY` ou de `~/.config/gemini/`, nunca do repositório.
-
-```
-python pipeline/mapear.py
-python pipeline/personagens.py
-python pipeline/falas.py --todas
-python pipeline/planejar.py
-python pipeline/dublar_fila.py --seco       # monta os pedidos, sem gastar cota
-python pipeline/dublar_fila.py --executar   # chama a API e gasta cota
-python pipeline/cortar.py
-python pipeline/triar.py --ouvir            # segunda transcrição das falas suspeitas
-python pipeline/triar.py                    # decide
-python pipeline/fuz.py empacotar
-python pipeline/fuz.py conferir
-python pipeline/empacotar.py
-```
+Os scripts, a sequência de comandos e o formato dos arquivos estão em [pipeline-tecnico.md](pipeline-tecnico.md).

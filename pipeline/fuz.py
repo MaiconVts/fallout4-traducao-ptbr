@@ -12,7 +12,7 @@ Uso:
   pipeline/sanidade.py (a "aparar" entra com o wav de dublagem/aparadas; a regravada que passou, com o de regravadas), a menor que 0,3 s e a sem nenhuma palavra reconhecida;
 - wav -> xwm com o xWMAEncode (DirectX SDK June 2010): variável XWMAENCODE, ferramentas-locais/ ou PATH. O ffmpeg
   não serve: o WMAv2 dele não tem o formato que o xWMA do jogo espera;
-- lip: um <nome>.lip ao lado do wav (gerado fora, ver docs/fuz.md) tem prioridade; senão o da fala original
+- lip: um <nome>.lip ao lado do wav (gerado fora, ver docs/pipeline-tecnico.md) tem prioridade; senão o da fala original
   (--lip original: a boca acompanha o inglês) ou nenhum;
 - sem API (config/grupo-dlc.json), a partir das falas prontas: robô "processed" do Automatron (efeito_local) = a voz
   "default" dublada com efeito de ffmpeg (--efeito; padrão "efeito_robo" de config/projeto.json, senão leve), em
@@ -71,7 +71,7 @@ def encoder():
     local = comum.RAIZ / 'ferramentas-locais' / 'xWMAEncode.exe'
     exe = os.environ.get('XWMAENCODE') or (str(local) if local.exists() else shutil.which('xWMAEncode'))
     if not exe:
-        sys.exit('falta o xWMAEncode (DirectX SDK June 2010); ver docs/fuz.md')
+        sys.exit('falta o xWMAEncode (DirectX SDK June 2010); ver docs/pipeline-tecnico.md')
     return exe
 
 

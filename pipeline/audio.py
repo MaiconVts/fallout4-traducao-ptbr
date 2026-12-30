@@ -1,4 +1,4 @@
-"""Áudio com numpy + ffmpeg: ler e gravar WAV mono 16 bits, achar pontos de corte e preparar trechos (vindo do FO3)."""
+"""Áudio com numpy + ffmpeg: ler e gravar WAV mono 16 bits, achar pontos de corte e preparar trechos."""
 import subprocess
 import wave
 

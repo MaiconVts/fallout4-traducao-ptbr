@@ -40,11 +40,17 @@ manual e os problemas comuns estão em [docs/instalacao.md](docs/instalacao.md).
 
 ## Como foi feito
 
-Os textos e áudios são lidos dos arquivos do próprio jogo. Cada tipo de voz tem uma ficha descritiva, e as suas
-falas vão juntas para o modelo de voz (Gemini TTS), com a direção de cada uma: situação, emoção e nota do roteiro.
-A gravação é cortada em falas por reconhecimento de fala, conferida contra o texto e contra a duração do original,
-e empacotada no formato de áudio do jogo. O método é o mesmo das dublagens do Fallout 1, 2 e 3. Detalhes, limites
-e a lista de ferramentas em [docs/dublagem.md](docs/dublagem.md).
+**Roteiro.** Os textos e áudios são lidos dos arquivos do próprio jogo. O roteiro é a legenda oficial em português,
+ligada a cada áudio junto com quem fala, a emoção marcada e a nota de direção em inglês.
+
+**Dublagem.** As vozes são sintéticas, do Gemini TTS, e nenhuma foi clonada dos atores originais. Cada tipo de voz
+tem uma ficha, e as suas falas vão juntas para o mesmo modelo. A gravação é cortada em falas por reconhecimento de
+fala, conferida contra o texto e contra a duração do original, e empacotada no formato de áudio do jogo. O método é
+o mesmo das dublagens do Fallout 1, 2 e 3. Detalhes e limites em [docs/dublagem.md](docs/dublagem.md) e no
+[mapa das vozes](biblia/vozes.md).
+
+**Ferramentas.** Os arquivos do jogo (`.ba2`, `.esm`, tabelas de texto, `.fuz`) são lidos e escritos por scripts
+próprios em Python, descritos em [docs/pipeline-tecnico.md](docs/pipeline-tecnico.md).
 
 ## Estrutura do repositório
 
@@ -52,14 +58,17 @@ e a lista de ferramentas em [docs/dublagem.md](docs/dublagem.md).
 pacote/       instaladores (instalar e desinstalar); Data/ é gerada aqui e não vai para o git
 pipeline/     extração, planejamento, voz, corte, conferência, empacotamento e instalação
 config/       agenda de pedidos, fichas de voz e decisões da conferência
-docs/         instalação, dublagem e formato dos arquivos
+biblia/       mapa das vozes
+docs/         instalação, metodologia da dublagem e detalhes técnicos
 ```
 
-Os arquivos do jogo, os textos extraídos dele e o áudio gerado não fazem parte do repositório.
+Os arquivos do jogo, os textos extraídos dele e o áudio gerado não fazem parte do repositório. Para refazer a
+dublagem é preciso extraí-los do próprio jogo, como descrito em [docs/pipeline-tecnico.md](docs/pipeline-tecnico.md).
 
 ## Contribuições
 
-Relatos de falas com problema e de instalação podem ser enviados pelas [issues](../../issues).
+Relatos de falas com problema e de instalação podem ser enviados pelas
+[issues](https://github.com/MaiconVts/fallout4-traducao-ptbr/issues). O repositório não recebe pull requests.
 
 ## Licença
 

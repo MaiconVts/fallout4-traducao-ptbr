@@ -243,7 +243,7 @@ class Mod:
             p = Path(p)
             if p.is_dir() and not any(p.iterdir()):
                 p.rmdir()
-        if ficaram:  # guarda o manifesto e os originais para o dono resolver à mão
+        if ficaram:  # guarda o manifesto e os originais para resolver à mão
             n = 1
             while (fim := self.guarda.with_name(f'{self.guarda.name}-desfeito-{n}')).exists():
                 n += 1

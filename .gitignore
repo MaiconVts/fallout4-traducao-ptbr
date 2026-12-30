@@ -12,8 +12,6 @@ backup/
 *.lip
 *.mp3
 *.mp4
-traducao/trabalho/
-traducao/saida/
 dublagem/**/*.wav
 dublagem/**/*.asr.json
 dublagem/**/falas-audio/

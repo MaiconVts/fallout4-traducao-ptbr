@@ -11,8 +11,7 @@ Uso:
 - cota (429, RESOURCE_EXHAUSTED ou erro que fale em quota/limit, mesmo como 400): espera 60 s e tenta de novo (rodízio de chaves).
   Só dá o modelo como esgotado após 5 429 seguidos em até 5 min no mesmo pedido; a fila só para um modelo nesse caso; com todas esgotadas NAQUELE modelo, segue só com os pedidos do outro modelo; com os
   dois esgotados, espera e sonda a cada 30 min (a cota volta às 05:10 de Brasília) e retoma sozinho. Os blocos de uma voz ficam no mesmo modelo;
-- uma fila só (dublagem/fila.lock); o PC não suspende enquanto ela vive; quem a reergue após reinício/queda é a tarefa
-  agendada "Fallout4-Dublagem" (pipeline/dublar_guardiao.ps1, uma vez por dia);
+- uma fila só (dublagem/fila.lock); o PC não suspende enquanto ela vive;
 - pedido que não cabe inteiro (LIMITE_ENTRADA / LIMITE_AUDIO_S em gerar_voz.py), ou recusado inteiro, vai em DUAS
   metades, nunca mais que isso. As metades ficam em dublagem/metades/, são juntadas em
   brutos/<id>.wav e apagadas: a agenda não muda e a contagem segue por pedido;
